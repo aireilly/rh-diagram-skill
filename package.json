@@ -1,0 +1,21 @@
+{
+  "name": "rh-diagram-skill",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agent skill: Red Hat brand technical diagrams straight to PNG and SVG, with a live preview server.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20.15"
+  },
+  "scripts": {
+    "render": "node scripts/render.mjs",
+    "preview": "node scripts/serve.mjs",
+    "catalog": "node scripts/build-catalog.mjs",
+    "test": "node --test test/*.test.mjs",
+    "status": "node scripts/status.mjs"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2"
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "icons": [
+    {
+      "id": "physical-storage",
+      "name": "Storage, repo, database",
+      "category": "physical",
+      "use": "database, disk, object store, persistent volume",
+      "width": 40,
+      "height": 32,
+      "file": "icons/physical-storage.svg"
+    },
+    {
+      "id": "physical-server",
+      "name": "Server",
+      "category": "physical",
+      "use": "single bare-metal host or node",
+      "width": 40,
+      "height": 18,
+      "file": "icons/physical-server.svg"
+    },
+    {
+      "id": "physical-router",
+      "name": "Router, switch, load balancer",
+      "category": "physical",
+      "use": "router, switch, load balancer, network appliance",
+      "width": 40,
+      "height": 18,
+      "file": "icons/physical-router.svg"
+    },
+    {
+      "id": "physical-document",
+      "name": "Document, file, message",
+      "category": "physical",
+      "use": "a file, config, manifest, document",
+      "width": 32,
+      "height": 41,
+      "file": "icons/physical-document.svg"
+    },
+    {
+      "id": "physical-user",
+      "name": "User",
+      "category": "physical",
+      "use": "one person or role",
+      "width": 41,
+      "height": 40,
+      "file": "icons/physical-user.svg"
+    },
+    {
+      "id": "physical-cloud",
+      "name": "Public access",
+      "category": "physical",
+      "use": "internet, public cloud, external network",
+      "width": 48,
+      "height": 30,
+      "file": "icons/physical-cloud.svg"
+    },
+    {
+      "id": "physical-storage-stack",
+      "name": "Storage stack, repo, database",
+      "category": "physical-stack",
+      "use": "storage cluster or several databases",
+      "width": 40,
+      "height": 40,
+      "file": "icons/physical-storage-stack.svg"
+    },
+    {
+      "id": "physical-server-stack",
+      "name": "Server stack",
+      "category": "physical-stack",
+      "use": "rack, server pool, several nodes",
+      "width": 40,
+      "height": 40,
+      "file": "icons/physical-server-stack.svg"
+    },
+    {
+      "id": "physical-gateway",
+      "name": "Gateway",
+      "category": "physical-stack",
+      "use": "gateway, ingress, API gateway, firewall edge",
+      "width": 37,
+      "height": 37,
+      "file": "icons/physical-gateway.svg"
+    },
+    {
+      "id": "physical-documents-stack",
+      "name": "Documents, files, messages",
+      "category": "physical-stack",
+      "use": "set of files, dataset, logs, docs collection",
+      "width": 35,
+      "height": 44,
+      "file": "icons/physical-documents-stack.svg"
+    },
+    {
+      "id": "physical-users",
+      "name": "Users",
+      "category": "physical-stack",
+      "use": "group of users, clients, a team",
+      "width": 55,
+      "height": 48,
+      "file": "icons/physical-users.svg"
+    },
+    {
+      "id": "physical-client",
+      "name": "Client",
+      "category": "physical-stack",
+      "use": "laptop, workstation, client app, browser",
+      "width": 41,
+      "height": 32,
+      "file": "icons/physical-client.svg"
+    },
+    {
+      "id": "virtual-storage",
+      "name": "Virtual storage, repo, database",
+      "category": "virtual",
+      "use": "virtual disk, PVC, cloud volume",
+      "width": 48,
+      "height": 39,
+      "file": "icons/virtual-storage.svg"
+    },
+    {
+      "id": "virtual-server",
+      "name": "Virtual server",
+      "category": "virtual",
+      "use": "VM, container, pod, virtual host",
+      "width": 48,
+      "height": 25,
+      "file": "icons/virtual-server.svg"
+    },
+    {
+      "id": "virtual-router",
+      "name": "Virtual router, switch, load balancer",
+      "category": "virtual",
+      "use": "virtual network, SDN router, service mesh hop",
+      "width": 48,
+      "height": 25,
+      "file": "icons/virtual-router.svg"
+    },
+    {
+      "id": "virtual-storage-stack",
+      "name": "Virtual storage stack, repo, database",
+      "category": "virtual-stack",
+      "use": "pool of virtual volumes, storage class",
+      "width": 48,
+      "height": 48,
+      "file": "icons/virtual-storage-stack.svg"
+    },
+    {
+      "id": "virtual-server-stack",
+      "name": "Virtual server stack",
+      "category": "virtual-stack",
+      "use": "VM pool, replica set, node pool",
+      "width": 48,
+      "height": 48,
+      "file": "icons/virtual-server-stack.svg"
+    },
+    {
+      "id": "virtual-hypervisor",
+      "name": "Hypervisor",
+      "category": "virtual-stack",
+      "use": "hypervisor, KVM, OpenShift Virtualization host",
+      "width": 41,
+      "height": 35,
+      "file": "icons/virtual-hypervisor.svg"
+    },
+    {
+      "id": "other-health-monitor",
+      "name": "Health Monitor",
+      "category": "other",
+      "use": "monitoring, metrics, observability, dashboards",
+      "width": 47,
+      "height": 32,
+      "file": "icons/other-health-monitor.svg"
+    },
+    {
+      "id": "other-vpn",
+      "name": "VPN",
+      "category": "other",
+      "use": "VPN, secure tunnel, encryption, security boundary",
+      "width": 33,
+      "height": 38,
+      "file": "icons/other-vpn.svg"
+    }
+  ],
+  "logos": [
+    {
+      "id": "red-hat-ai",
+      "name": "Red Hat AI",
+      "naturalWidth": 730.23,
+      "naturalHeight": 149.119,
+      "defaultWidth": 160,
+      "file": "logos/red-hat-ai.svg"
+    },
+    {
+      "id": "red-hat-ai-enterprise",
+      "name": "Red Hat AI Enterprise",
+      "naturalWidth": 734.229,
+      "naturalHeight": 244,
+      "defaultWidth": 160,
+      "file": "logos/red-hat-ai-enterprise.svg"
+    },
+    {
+      "id": "red-hat-ai-inference",
+      "name": "Red Hat AI Inference",
+      "naturalWidth": 738.54,
+      "naturalHeight": 244,
+      "defaultWidth": 160,
+      "file": "logos/red-hat-ai-inference.svg"
+    },
+    {
+      "id": "red-hat-enterprise-linux",
+      "name": "Red Hat Enterprise Linux",
+      "naturalWidth": 994,
+      "naturalHeight": 244,
+      "defaultWidth": 160,
+      "file": "logos/red-hat-enterprise-linux.svg"
+    },
+    {
+      "id": "red-hat-enterprise-linux-10",
+      "name": "Red Hat Enterprise Linux 10",
+      "naturalWidth": 1116.368,
+      "naturalHeight": 244,
+      "defaultWidth": 160,
+      "file": "logos/red-hat-enterprise-linux-10.svg"
+    },
+    {
+      "id": "red-hat-enterprise-linux-ai",
+      "name": "Red Hat Enterprise Linux AI",
+      "naturalWidth": 1108.9189,
+      "naturalHeight": 244,
+      "defaultWidth": 160,
+      "file": "logos/red-hat-enterprise-linux-ai.svg"
+    },
+    {
+      "id": "red-hat-openshift",
+      "name": "Red Hat OpenShift",
+      "naturalWidth": 716.46,
+      "naturalHeight": 243.07,
+      "defaultWidth": 160,
+      "file": "logos/red-hat-openshift.svg"
+    },
+    {
+      "id": "red-hat-acm",
+      "name": "Red Hat Advanced Cluster Management",
+      "naturalWidth": 1712.77,
+      "naturalHeight": 331.27,
+      "defaultWidth": 200,
+      "file": "logos/red-hat-acm.svg"
+    },
+    {
+      "id": "nvidia-horizontal",
+      "name": "NVIDIA (horizontal)",
+      "naturalWidth": 2070,
+      "naturalHeight": 394,
+      "defaultWidth": 120,
+      "file": "logos/nvidia-horizontal.svg"
+    },
+    {
+      "id": "nvidia-vertical",
+      "name": "NVIDIA (vertical)",
+      "naturalWidth": 1223,
+      "naturalHeight": 947,
+      "defaultWidth": 80,
+      "file": "logos/nvidia-vertical.svg"
+    }
+  ]
+}
