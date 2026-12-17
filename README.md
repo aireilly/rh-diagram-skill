@@ -4,7 +4,7 @@ An agent skill that turns a description, document, or screenshot into a Red Hat 
 
 Claude writes the diagram as compact JSON. Saving the file re-renders it in a few tens of milliseconds and pushes the new image to the open preview page. Claude reads the lint report and looks at the PNG, you watch the same picture and steer, and the result is a PNG, an SVG, and a project file for the [Red Hat Diagrams Designer](https://aireilly.github.io/rh-diagrams-designer/) visual editor.
 
-![Example: inference request path](reference/example-inference.png)
+![Example: ModelExpress P2P weight loading](reference/example-modelexpress-p2p.png)
 
 ## Install
 

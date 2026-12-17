@@ -1,0 +1,184 @@
+{
+  "title": "ModelExpress P2P weight loading",
+  "canvasHeight": 420,
+  "elements": [
+    {
+      "id": "source",
+      "type": "icon",
+      "iconId": "physical-cloud",
+      "x": 30,
+      "y": 260,
+      "text": "Model source"
+    },
+    {
+      "id": "cluster",
+      "type": "rect",
+      "variant": "outlined",
+      "x": 130,
+      "y": 30,
+      "width": 600,
+      "height": 360,
+      "text": "OpenShift cluster"
+    },
+    {
+      "id": "srvns",
+      "type": "rect",
+      "variant": "gray",
+      "x": 150,
+      "y": 75,
+      "width": 270,
+      "height": 110,
+      "text": "Server namespace"
+    },
+    {
+      "id": "coord",
+      "type": "rect",
+      "variant": "white",
+      "x": 170,
+      "y": 120,
+      "width": 230,
+      "height": 45,
+      "text": "ModelExpress coordinator",
+      "textPosition": "center",
+      "fontSize": 14
+    },
+    {
+      "id": "kserve",
+      "type": "rect",
+      "variant": "gray",
+      "x": 530,
+      "y": 105,
+      "width": 180,
+      "height": 60,
+      "text": "KServe",
+      "textPosition": "center",
+      "fontSize": 14
+    },
+    {
+      "id": "projns",
+      "type": "rect",
+      "variant": "gray",
+      "x": 150,
+      "y": 220,
+      "width": 560,
+      "height": 150,
+      "text": "Project namespace"
+    },
+    {
+      "id": "r1",
+      "type": "rect",
+      "variant": "white",
+      "x": 170,
+      "y": 280,
+      "width": 200,
+      "height": 70,
+      "text": "Replica 1 (ready)",
+      "textPosition": "center",
+      "fontSize": 14
+    },
+    {
+      "id": "r2",
+      "type": "rect",
+      "variant": "filled",
+      "x": 490,
+      "y": 280,
+      "width": 200,
+      "height": 70,
+      "text": "Replica 2 (new)",
+      "textPosition": "center",
+      "fontSize": 14
+    },
+    {
+      "id": "rdma",
+      "type": "text",
+      "x": 395,
+      "y": 295,
+      "width": 70,
+      "text": "RDMA",
+      "fontSize": 12,
+      "fontWeight": "bold"
+    },
+    {
+      "id": "c1",
+      "type": "circle",
+      "x": 170,
+      "y": 280,
+      "text": "1"
+    },
+    {
+      "id": "c2",
+      "type": "circle",
+      "x": 170,
+      "y": 120,
+      "text": "2"
+    },
+    {
+      "id": "c3",
+      "type": "circle",
+      "x": 530,
+      "y": 105,
+      "text": "3"
+    },
+    {
+      "id": "c4",
+      "type": "circle",
+      "x": 490,
+      "y": 280,
+      "text": "4"
+    }
+  ],
+  "connectors": [
+    {
+      "fromId": "source",
+      "toId": "r1",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "fromId": "r1",
+      "toId": "coord",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "lineType": "dashed",
+      "fromOffset": 60,
+      "toOffset": 45
+    },
+    {
+      "fromId": "r2",
+      "toId": "coord",
+      "fromSide": "top",
+      "toSide": "right",
+      "lineType": "dashed",
+      "arrowDirection": "bidirectional",
+      "fromOffset": -70,
+      "points": [
+        520,
+        142,
+        520,
+        142
+      ]
+    },
+    {
+      "fromId": "kserve",
+      "toId": "r2",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "lineType": "dashed",
+      "toOffset": 30
+    },
+    {
+      "fromId": "r1",
+      "toId": "r2",
+      "fromSide": "right",
+      "toSide": "left",
+      "fromOffset": 10,
+      "toOffset": 10
+    }
+  ],
+  "legend": [
+    "The first replica has no peer, so it loads weights from the model source or the local cache.",
+    "Ready replicas publish their weight metadata to the coordinator.",
+    "KServe adds the ModelExpress load format, coordinator address, and CA bundle to each replica.",
+    "A new replica asks the coordinator for a ready peer with the same model revision, and copies the weights from that peer's GPU memory over RDMA."
+  ]
+}
