@@ -8,9 +8,8 @@ Claude writes the diagram as compact JSON. Saving the file re-renders it in a fe
 
 ## Install
 
-!!! note
-
-    Requires Node 20.15 or later.
+> [!NOTE]
+> Requires Node 20.15 or later.
 
 ```bash
 git clone https://github.com/aireilly/rh-diagram-skill ~/.claude/skills/rh-diagram
@@ -43,7 +42,7 @@ test/                     node --test
 
 - **Icon:** add `assets/icons/<id>.svg` (viewBox cropped to the glyph, `width`/`height` set), add an entry to `assets/shapes.json` with a `use` note, then run `npm run catalog`.
 - **Logo:** add `assets/logos/<id>.svg` and an entry with its viewBox size as `naturalWidth`/`naturalHeight`, then `npm run catalog`.
-- **Colour:** add it to `colors` in `assets/tokens.json`. It must be an approved Red Hat brand colour.
+- **Color:** add it to `colors` in `assets/tokens.json`. It must be an approved Red Hat brand color.
 
 Update the id lists in `SKILL.md` too, so the agent knows the shape exists.
 
