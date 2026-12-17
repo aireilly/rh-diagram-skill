@@ -7,13 +7,7 @@ description: Turn a description, doc, or screenshot into a finished Red Hat bran
 
 You design the diagram, write it as compact JSON, and iterate on it in a live preview that opens in the user's browser. Each save re-renders in well under a second. You check the lint result and the PNG, the user watches the same picture and can steer you, and you stop when it reads cleanly.
 
-`SKILL_DIR` below means the folder that contains this file. Scripts need Node 20.15+.
-
-## 0. Setup (once per machine)
-
-```bash
-[ -d "$SKILL_DIR/node_modules/@resvg" ] || npm install --prefix "$SKILL_DIR" --no-audit --no-fund
-```
+`SKILL_DIR` below means the folder that contains this file. Scripts need Node 20.15+ and nothing else: the PNG renderer is vendored, so there is no install step.
 
 ## 1. Decide the content before any coordinates
 

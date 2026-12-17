@@ -2,8 +2,15 @@
 // The SVG output follows the Red Hat Diagrams Designer export (760 px wide), so the
 // JSON stays loadable in that editor and the pictures match.
 import { crc32 } from 'node:zlib';
-import { Resvg } from '@resvg/resvg-js';
-import { TOKENS, COLORS, ICONS, LOGOS, getIcon, getLogo, iconSource, logoDataUri, FONT_FILES } from './assets.mjs';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+// Vendored WebAssembly build of resvg: one file for every OS and CPU, so the
+// skill runs straight from a clone with no npm install.
+import { Resvg, initWasm } from '../../vendor/resvg-wasm/index.mjs';
+import { ROOT, TOKENS, COLORS, ICONS, LOGOS, getIcon, getLogo, iconSource, logoDataUri, FONT_FILES } from './assets.mjs';
+
+await initWasm(readFileSync(join(ROOT, 'vendor', 'resvg-wasm', 'index_bg.wasm')));
+const FONT_BUFFERS = FONT_FILES.map((f) => readFileSync(f));
 
 const { canvas: CANVAS, callout: CALLOUT, arrowhead: ARROWHEAD, boxVariants: BOX_VARIANTS } = TOKENS;
 const FONT = TOKENS.fontFamily;
@@ -260,10 +267,16 @@ function renderConnector(c, elements) {
   const color = c.stroke || COLORS.DARK_GRAY;
   const dash = c.lineType === 'dashed' ? ' stroke-dasharray="4,4"' : '';
   const parts = [];
-  if (c.arrowDirection !== 'none') {
-    parts.push(`  <defs><marker id="${marker}" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="${ARROWHEAD.SIZE_X * 5}" markerHeight="${ARROWHEAD.SIZE_Y * 5}" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="${color}" /></marker></defs>`);
-  }
-  const m = { forward: ` marker-end="url(#${marker})"`, backward: ` marker-start="url(#${marker})"`, bidirectional: ` marker-start="url(#${marker})" marker-end="url(#${marker})"` }[c.arrowDirection] ?? '';
+  // Separate start/end markers with orient="auto": resvg 2.6 flips marker-end
+  // when orient="auto-start-reverse", drawing the head backwards in the PNG.
+  const size = `markerWidth="${ARROWHEAD.SIZE_X * 5}" markerHeight="${ARROWHEAD.SIZE_Y * 5}"`;
+  const head = {
+    end: `<marker id="${marker}-end" viewBox="0 0 10 10" refX="10" refY="5" ${size} orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="${color}" /></marker>`,
+    start: `<marker id="${marker}-start" viewBox="0 0 10 10" refX="0" refY="5" ${size} orient="auto"><path d="M 10 0 L 0 5 L 10 10 z" fill="${color}" /></marker>`,
+  };
+  const ends = { forward: ['end'], backward: ['start'], bidirectional: ['start', 'end'] }[c.arrowDirection] ?? [];
+  if (ends.length) parts.push(`  <defs>${ends.map((e) => head[e]).join('')}</defs>`);
+  const m = ends.map((e) => ` marker-${e}="url(#${marker}-${e})"`).join('');
   parts.push(`  <path d="${d}" fill="none" stroke="${color}" stroke-width="${c.strokeWidth}"${m}${dash} />`);
   return parts.join('\n');
 }
@@ -292,7 +305,7 @@ export function svgToPng(svg) {
   const resvg = new Resvg(svg, {
     fitTo: { mode: 'zoom', value: scale },
     background: '#ffffff',
-    font: { fontFiles: FONT_FILES, loadSystemFonts: false, defaultFontFamily: FONT },
+    font: { fontBuffers: FONT_BUFFERS, defaultFontFamily: FONT },
   });
   return withDpi(Buffer.from(resvg.render().asPng()), TOKENS.export.DPI);
 }

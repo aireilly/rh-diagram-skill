@@ -8,11 +8,10 @@ Claude writes the diagram as compact JSON. Saving the file re-renders it in a fe
 
 ## Install
 
-Requires Node 20.15 or later.
+Requires Node 20.15 or later. Nothing else to install: the renderer is vendored.
 
 ```bash
 git clone https://github.com/aireilly/rh-diagram-skill ~/.claude/skills/rh-diagram
-npm install --prefix ~/.claude/skills/rh-diagram
 ```
 
 For a single project, clone into `.claude/skills/rh-diagram` inside that repo. Then ask Claude for a diagram, e.g. *"diagram the llm-d inference request path"* or *"redo this screenshot in Red Hat style"*.
@@ -74,6 +73,7 @@ reference/
 scripts/
   serve.mjs  render.mjs  status.mjs  build-catalog.mjs
   lib/                    assets, renderer, lint, build
+vendor/resvg-wasm/        resvg 2.6.2 WebAssembly build (MPL 2.0), used for PNG output
 examples/                 sample diagrams
 test/                     node --test
 ```
@@ -92,4 +92,4 @@ The shapes, tokens, and rendering rules were copied from [rh-diagrams-designer](
 
 ## Licence
 
-Apache 2.0. The Red Hat fonts in `assets/fonts/` are under the SIL Open Font License 1.1 (`assets/fonts/OFL.txt`). Red Hat and NVIDIA logos are trademarks of their owners and are included for use in documentation about those products.
+Apache 2.0. The Red Hat fonts in `assets/fonts/` are under the SIL Open Font License 1.1 (`assets/fonts/OFL.txt`). The vendored renderer in `vendor/resvg-wasm/` is [resvg-js](https://github.com/thx/resvg-js) under the Mozilla Public License 2.0. Red Hat and NVIDIA logos are trademarks of their owners and are included for use in documentation about those products.
